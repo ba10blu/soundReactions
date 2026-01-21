@@ -1,0 +1,134 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Reactions Prototype</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #36393f; /* Dark Discord-like background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .chat-container {
+            width: 400px;
+            background-color: #2f3136;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            background-color: #7289da;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .username {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .message-content {
+            margin-left: 45px;
+            margin-bottom: 15px;
+            color: #dcddde;
+            line-height: 1.4;
+        }
+
+        /* The Sound Bar Container */
+        .sound-reaction-bar {
+            margin-left: 45px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* The Sound Buttons */
+        .sound-btn {
+            background-color: #40444b;
+            border: 1px solid #202225;
+            border-radius: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #b9bbbe;
+            font-size: 14px;
+        }
+
+        .sound-btn:hover {
+            background-color: #5865f2; /* Blurple color on hover */
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .sound-btn:active {
+            transform: scale(0.95);
+        }
+
+        .icon {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="user-info">
+        <div class="avatar"></div>
+        <div class="username">InternetUser123</div>
+    </div>
+    <div class="message-content">
+        I just dropped my ice cream on the sidewalk... 
+    </div>
+
+    <div class="sound-reaction-bar">
+        
+        <button class="sound-btn" onclick="playSound('https://www.myinstants.com/media/sounds/sadtrombone.swf.mp3')">
+            <span class="icon">🎺</span> Sad
+        </button>
+
+        <button class="sound-btn" onclick="playSound('https://www.myinstants.com/media/sounds/vine-boom.mp3')">
+            <span class="icon">🗿</span> Boom
+        </button>
+
+        <button class="sound-btn" onclick="playSound('https://www.myinstants.com/media/sounds/movie_1.mp3')">
+            <span class="icon">💀</span> Bruh
+        </button>
+
+    </div>
+</div>
+
+<script>
+    // Simple function to play audio
+    function playSound(url) {
+        // Create a new Audio object
+        const audio = new Audio(url);
+        
+        // Optional: Lower volume so it doesn't blast ears
+        audio.volume = 0.5; 
+        
+        // Play the sound
+        audio.play().catch(error => {
+            console.log("Audio play failed (browser might require interaction first):", error);
+        });
+    }
+</script>
+
+</body>
+</html>
